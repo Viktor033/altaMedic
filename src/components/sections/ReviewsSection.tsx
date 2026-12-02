@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
 import { ShieldCheck, Star } from 'lucide-react';
 import { APPROVED_CLIENT_REVIEWS } from '@/data/reviews';
-import type { CustomerOpinion, StarRatingValue } from '@/types/opinion';
+import { useReviewsStorage } from '@/hooks/useReviewsStorage';
+import type { StarRatingValue } from '@/types/opinion';
 import { OpinionForm } from '@/components/forms';
 import { Container, SectionHeading } from '@/components/ui';
 import { OpinionCard } from './OpinionCard';
@@ -23,9 +23,7 @@ export function ReviewsSection({
   title = 'Lo que opinan las instituciones que equipan con Altamedic',
   description = 'Hospitales, sanatorios, clínicas y centros médicos de todo el país comparten su experiencia con nuestras 14 líneas de fabricación, envíos federales y asistencia técnica.',
 }: ReviewsSectionProps) {
-  const [reviews, setReviews] = useState<CustomerOpinion[]>([
-    ...APPROVED_CLIENT_REVIEWS,
-  ]);
+  const { reviews, addReview } = useReviewsStorage(APPROVED_CLIENT_REVIEWS);
 
   const totalCount = reviews.length;
   const averageNumeric =
@@ -38,10 +36,6 @@ export function ReviewsSection({
     Math.min(5, Math.round(averageNumeric))
   ) as StarRatingValue;
 
-  const handleOpinionSubmitted = (newOpinion: CustomerOpinion) => {
-    setReviews((prev) => [newOpinion, ...prev]);
-  };
-
   return (
     <section
       id={id}
@@ -49,7 +43,7 @@ export function ReviewsSection({
       className="bg-surface-canvas py-14 sm:py-16 lg:py-20"
     >
       <Container>
-        {/* Top header + aggregate institutional rating summary */}
+        {/* Top header + dynamic aggregate star rating summary */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             id={`${id}-heading`}
@@ -58,7 +52,10 @@ export function ReviewsSection({
             description={description}
           />
 
-          <div className="flex shrink-0 flex-wrap items-center gap-4 rounded-2xl border-2 border-brand-600/25 bg-white px-5 py-4 shadow-sm">
+          <div
+            aria-live="polite"
+            className="flex shrink-0 flex-wrap items-center gap-4 rounded-2xl border-2 border-brand-600/25 bg-white px-5 py-4 shadow-sm"
+          >
             <div className="flex items-baseline gap-1">
               <span className="font-display text-3xl font-extrabold text-brand-700 tabular-nums">
                 {averageLabel}
@@ -91,15 +88,15 @@ export function ReviewsSection({
                 <span>
                   {totalCount}{' '}
                   {totalCount === 1
-                    ? 'reseña aprobada'
-                    : 'reseñas aprobadas'}
+                    ? 'reseña verificada'
+                    : 'reseñas verificadas'}
                 </span>
               </p>
             </div>
           </div>
         </div>
 
-        {/* Balanced responsive layout: Approved reviews grid + OpinionForm */}
+        {/* Balanced responsive layout: Persisted reviews grid + OpinionForm */}
         <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7">
             <ul className="grid gap-5 md:grid-cols-2">
@@ -112,7 +109,7 @@ export function ReviewsSection({
           </div>
 
           <div className="lg:sticky lg:top-28 lg:col-span-5">
-            <OpinionForm onOpinionSubmitted={handleOpinionSubmitted} />
+            <OpinionForm onOpinionSubmitted={addReview} />
           </div>
         </div>
       </Container>

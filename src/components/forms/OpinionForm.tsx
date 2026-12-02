@@ -49,6 +49,16 @@ function validateOpinionForm(values: OpinionFormValues): OpinionFieldErrors {
   return errors;
 }
 
+function formatCurrentReviewDate(): string {
+  const formatted = new Intl.DateTimeFormat('es-AR', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date());
+
+  return formatted.replace(/\./g, '');
+}
+
 async function submitOpinionMock(
   values: OpinionFormValues
 ): Promise<CustomerOpinion> {
@@ -58,10 +68,10 @@ async function submitOpinionMock(
   const createdOpinion: CustomerOpinion = {
     id: `op-${Date.now()}`,
     authorName: values.authorName.trim(),
-    categoryTag: 'Nueva reseña',
+    categoryTag: 'Opinión verificada',
     rating: values.rating as StarRatingValue,
     comment: values.comment.trim(),
-    dateLabel: 'Recién publicada',
+    dateLabel: formatCurrentReviewDate(),
   };
 
   console.info('[Altamedic Opinion Submitted]', {
