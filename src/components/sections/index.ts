@@ -7,6 +7,7 @@ export { ProductLinesSection } from './ProductLinesSection';
 export { ServicesSection } from './ServicesSection';
 export { TrustSecuritySection } from './TrustSecuritySection';
 export { CtaContactSection } from './CtaContactSection';
+export { CustomerOpinionsSection } from './CustomerOpinionsSection';
 export { SpecialtiesExplorer } from './SpecialtiesExplorer';
 export { FaqAccordion } from './FaqAccordion';
 export { LandingPage } from './LandingPage';

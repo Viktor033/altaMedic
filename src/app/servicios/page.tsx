@@ -6,6 +6,7 @@ import {
   SERVICE_WORKFLOW_STEPS,
 } from '@/data/pages-content';
 import { buildPageMetadata } from '@/lib/seo';
+import { CustomerOpinionsSection } from '@/components/sections/CustomerOpinionsSection';
 import { SpecialtiesExplorer } from '@/components/sections/SpecialtiesExplorer';
 import {
   Card,
@@ -158,6 +159,9 @@ export default function ServiciosPage() {
           </div>
         </Container>
       </section>
+
+      {/* Customer opinions & 1-5 star rating module */}
+      <CustomerOpinionsSection />
 
       {/* 4-step workflow strip */}
       <section
