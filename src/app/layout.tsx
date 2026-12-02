@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { SiteFooter, SiteHeader } from '@/components/layout';
-import { SkipLink } from '@/components/ui';
+import { BackToTopButton, SkipLink } from '@/components/ui';
 import {
   SITE_URL,
   buildOrganizationJsonLd,
@@ -107,6 +107,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           {children}
         </main>
         <SiteFooter />
+        <BackToTopButton />
       </body>
     </html>
   );

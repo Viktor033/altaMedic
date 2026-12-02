@@ -1,3 +1,5 @@
+export { BackToTopButton } from './BackToTopButton';
+export type { BackToTopButtonProps } from './BackToTopButton';
 export { Badge } from './Badge';
 export { Button, LinkButton, getButtonClasses } from './Button';
 export { Card } from './Card';
