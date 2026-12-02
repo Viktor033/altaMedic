@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg-canvas: #f8fafc;
+  --color-bg-surface: #ffffff;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #334155;
+  --color-text-muted: #475569;
+  --color-brand-emerald: #008c72;
+  --color-brand-cobalt: #0047ab;
+  --color-brand-cyan: #00a8e8;
+  --color-border-subtle: #e2e8f0;
+  --color-focus-ring: #0047ab;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-canvas);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* High-visibility keyboard focus ring across all interactive elements */
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Offset anchor scrolling beneath sticky header */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+@layer utilities {
+  .bg-clinical-grid {
+    background-image:
+      linear-gradient(to right, rgba(0, 71, 171, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 140, 114, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .bg-navy-grid {
+    background-image:
+      linear-gradient(to right, rgba(0, 168, 232, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .bg-brand-gradient {
+    background-image: linear-gradient(
+      135deg,
+      #0047ab 0%,
+      #006d95 55%,
+      #008c72 100%
+    );
+  }
+
+  .bg-hero-glow {
+    background-image:
+      radial-gradient(
+        circle at 12% 10%,
+        rgba(0, 140, 114, 0.1) 0%,
+        transparent 45%
+      ),
+      radial-gradient(
+        circle at 88% 12%,
+        rgba(0, 168, 232, 0.12) 0%,
+        transparent 42%
+      ),
+      linear-gradient(180deg, rgba(238, 245, 255, 0.72) 0%, rgba(255, 255, 255, 0) 65%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
