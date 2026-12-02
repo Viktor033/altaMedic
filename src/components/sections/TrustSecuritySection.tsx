@@ -113,7 +113,7 @@ export function TrustSecuritySection() {
         </Container>
       </div>
 
-      <SectionDivider fillClassName="text-white" variant="wave" flip />
+      <SectionDivider fillClassName="text-surface-canvas" variant="wave" flip />
     </section>
   );
 }

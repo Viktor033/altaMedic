@@ -8,6 +8,8 @@ export { ServicesSection } from './ServicesSection';
 export { TrustSecuritySection } from './TrustSecuritySection';
 export { CtaContactSection } from './CtaContactSection';
 export { CustomerOpinionsSection } from './CustomerOpinionsSection';
+export { OpinionCard } from './OpinionCard';
+export { ReviewsSection } from './ReviewsSection';
 export { SpecialtiesExplorer } from './SpecialtiesExplorer';
 export { FaqAccordion } from './FaqAccordion';
 export { LandingPage } from './LandingPage';

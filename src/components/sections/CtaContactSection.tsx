@@ -29,7 +29,7 @@ export function CtaContactSection() {
     <section
       id="contacto"
       aria-labelledby="contacto-heading"
-      className="bg-white py-12 sm:py-16"
+      className="border-t border-slate-200 bg-white py-12 sm:py-16"
     >
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">

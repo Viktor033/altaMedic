@@ -13,7 +13,9 @@ export type OpinionFieldErrors = Partial<Record<OpinionFieldName, string>>;
 export interface CustomerOpinion {
   id: string;
   authorName: string;
+  organizationLocation?: string;
+  categoryTag?: string;
   rating: StarRatingValue;
   comment: string;
-  createdAtLabel: string;
+  dateLabel: string;
 }

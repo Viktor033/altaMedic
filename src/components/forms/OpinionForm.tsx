@@ -58,9 +58,10 @@ async function submitOpinionMock(
   const createdOpinion: CustomerOpinion = {
     id: `op-${Date.now()}`,
     authorName: values.authorName.trim(),
+    categoryTag: 'Nueva reseña',
     rating: values.rating as StarRatingValue,
     comment: values.comment.trim(),
-    createdAtLabel: 'Recién publicada',
+    dateLabel: 'Recién publicada',
   };
 
   console.info('[Altamedic Opinion Submitted]', {
