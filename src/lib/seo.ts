@@ -1,7 +1,12 @@
 import type { Metadata } from 'next';
 import { SITE_META } from '@/data/landing-content';
 
-export const SITE_URL = 'https://altamedic.com.ar';
+const rawSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  process.env.URL ||
+  'https://altamedic.com.ar';
+
+export const SITE_URL = rawSiteUrl.replace(/\/+$/, '');
 
 interface BuildPageMetadataInput {
   title: string;

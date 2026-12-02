@@ -36,18 +36,45 @@ function isSameOriginAllowed(request: Request): boolean {
     return true;
   }
 
-  const hostHeader =
-    request.headers.get('x-forwarded-host') ?? request.headers.get('host');
-  if (!hostHeader) {
-    return true;
-  }
-
+  let originHost: string;
   try {
-    const originUrl = new URL(originHeader);
-    return originUrl.host === hostHeader;
+    originHost = new URL(originHeader).host.toLowerCase();
   } catch {
     return false;
   }
+
+  const allowedHosts = new Set<string>();
+  const rawHostHeader =
+    request.headers.get('x-forwarded-host') ?? request.headers.get('host');
+
+  if (rawHostHeader) {
+    const firstHost = rawHostHeader.split(',')[0]?.trim().toLowerCase();
+    if (firstHost) {
+      allowedHosts.add(firstHost);
+    }
+  }
+
+  const envUrls = [
+    process.env.NEXT_PUBLIC_SITE_URL,
+    process.env.URL,
+    process.env.DEPLOY_PRIME_URL,
+  ];
+  for (const candidateUrl of envUrls) {
+    if (!candidateUrl) {
+      continue;
+    }
+    try {
+      allowedHosts.add(new URL(candidateUrl).host.toLowerCase());
+    } catch {
+      // Ignore malformed env URL values
+    }
+  }
+
+  if (allowedHosts.size === 0) {
+    return true;
+  }
+
+  return allowedHosts.has(originHost);
 }
 
 /**

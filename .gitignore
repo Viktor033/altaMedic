@@ -3,9 +3,10 @@
 /.pnp
 .pnp.*
 
-# next.js
+# next.js & netlify
 /.next/
 /out/
+/.netlify/
 
 # production
 /build

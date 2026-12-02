@@ -1,6 +1,5 @@
 import { ImageResponse } from 'next/og';
 
-export const runtime = 'edge';
 export const alt =
   'altamedic — fábrica de amoblamientos hospitalarios';
 export const size = {

@@ -96,9 +96,11 @@ export function createMemoryRateLimiter(
  * are never stored in memory buckets or emitted to logs.
  */
 export function getHashedClientKey(request: Request): string {
+  const netlifyIp = request.headers.get('x-nf-client-connection-ip')?.trim();
   const forwardedFor = request.headers.get('x-forwarded-for');
   const firstHopIp = forwardedFor?.split(',')[0]?.trim();
   const rawIdentifier =
+    netlifyIp ||
     firstHopIp ||
     request.headers.get('x-real-ip')?.trim() ||
     request.headers.get('user-agent')?.slice(0, 80) ||
