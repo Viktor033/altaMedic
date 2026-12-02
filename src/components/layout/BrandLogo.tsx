@@ -3,6 +3,7 @@ import { cn } from '@/lib/cn';
 
 interface BrandLogoProps {
   theme?: 'light' | 'dark';
+  size?: 'md' | 'lg';
   compact?: boolean;
   className?: string;
 }
@@ -14,25 +15,38 @@ interface BrandLogoProps {
  */
 export function BrandLogo({
   theme = 'light',
+  size = 'md',
   compact = false,
   className,
 }: BrandLogoProps) {
   const uid = useId();
   const isDark = theme === 'dark';
+  const isLarge = size === 'lg';
   const arcGradId = `altamedic-arc-${uid}`;
   const stemGradId = `altamedic-stem-${uid}`;
   const crossGradId = `altamedic-cross-${uid}`;
 
   return (
-    <span className={cn('inline-flex items-center gap-2.5 sm:gap-3', className)}>
+    <span
+      className={cn(
+        'inline-flex items-center',
+        isLarge ? 'gap-2.5 sm:gap-3 lg:gap-3.5' : 'gap-2.5 sm:gap-3',
+        className
+      )}
+    >
       <svg
-        width="44"
-        height="40"
+        width={isLarge ? 60 : 44}
+        height={isLarge ? 54 : 40}
         viewBox="0 0 64 58"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="h-9 w-10 shrink-0 sm:h-10 sm:w-11"
+        className={cn(
+          'shrink-0',
+          isLarge
+            ? 'h-11 w-12 sm:h-12 sm:w-[54px] lg:h-[54px] lg:w-[60px]'
+            : 'h-9 w-10 sm:h-10 sm:w-11'
+        )}
       >
         <defs>
           <linearGradient
@@ -100,7 +114,14 @@ export function BrandLogo({
       </svg>
 
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.4rem] font-extrabold tracking-tight sm:text-[1.55rem]">
+        <span
+          className={cn(
+            'font-display font-extrabold tracking-tight leading-[0.95]',
+            isLarge
+              ? 'text-[1.55rem] sm:text-[1.8rem] lg:text-[2rem]'
+              : 'text-[1.4rem] sm:text-[1.55rem]'
+          )}
+        >
           <span className={isDark ? 'text-clinical-300' : 'text-clinical-600'}>
             alta
           </span>
@@ -111,7 +132,10 @@ export function BrandLogo({
         {!compact ? (
           <span
             className={cn(
-              'mt-0.5 text-[10.5px] font-bold tracking-tight',
+              'mt-1 font-bold tracking-tight whitespace-nowrap',
+              isLarge
+                ? 'text-[10px] sm:text-[11px] lg:text-[12px]'
+                : 'text-[10.5px]',
               isDark ? 'text-cyanbrand-200' : 'text-brand-800'
             )}
           >

@@ -138,17 +138,17 @@ export function SiteHeader() {
 
       {/* Primary navbar + floating desktop mega-menu container */}
       <div ref={megaMenuContainerRef} className="relative bg-white">
-        <Container className="flex h-16 items-center justify-between gap-4 sm:h-[72px]">
+        <Container className="flex h-[72px] items-center justify-between gap-3 sm:h-[82px] lg:h-[88px] lg:gap-4">
           <Link
             href="/inicio"
-            className="rounded-xl py-1 focus-visible:outline-offset-4"
+            className="shrink-0 rounded-xl py-1.5 focus-visible:outline-offset-4"
             aria-label="Altamedic — Ir al inicio"
           >
-            <BrandLogo />
+            <BrandLogo size="lg" />
           </Link>
 
           <nav aria-label="Navegación principal" className="hidden lg:block">
-            <ul className="flex items-center gap-1.5">
+            <ul className="flex items-center gap-1 xl:gap-1.5">
               {PRIMARY_NAV_ITEMS.map((item) => {
                 const isCurrent = isItemCurrent(item.href);
 
@@ -164,7 +164,7 @@ export function SiteHeader() {
                           href={item.href}
                           aria-current={isCurrent ? 'page' : undefined}
                           className={cn(
-                            'rounded-l-lg px-3.5 py-2 text-sm font-bold transition-colors',
+                            'rounded-l-lg px-2.5 py-2 text-sm font-bold transition-colors xl:px-3.5',
                             isCurrent || megaMenuOpen
                               ? 'bg-brand-600 text-white'
                               : 'text-slate-900 hover:bg-slate-100 hover:text-brand-700'
@@ -205,7 +205,7 @@ export function SiteHeader() {
                       href={item.href}
                       aria-current={isCurrent ? 'page' : undefined}
                       className={cn(
-                        'rounded-lg px-3.5 py-2 text-sm font-bold transition-colors',
+                        'rounded-lg px-2.5 py-2 text-sm font-bold transition-colors xl:px-3.5',
                         isCurrent
                           ? 'bg-brand-600 text-white'
                           : 'text-slate-900 hover:bg-slate-100 hover:text-brand-700'
@@ -219,7 +219,7 @@ export function SiteHeader() {
             </ul>
           </nav>
 
-          <div className="hidden items-center gap-2.5 lg:flex">
+          <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-2.5">
             <LinkButton
               href={SITE_META.whatsappHref}
               variant="outline"
@@ -337,7 +337,7 @@ export function SiteHeader() {
       {mobileMenuOpen ? (
         <div
           id="menu-navegacion-movil"
-          className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t-2 border-brand-600 bg-white shadow-2xl lg:hidden"
+          className="max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t-2 border-brand-600 bg-white shadow-2xl lg:hidden"
         >
           <Container className="py-4">
             <nav aria-label="Navegación móvil">
