@@ -1,4 +1,5 @@
 export { HeroSection } from './HeroSection';
+export { HeroShowcaseCarousel } from './HeroShowcaseCarousel';
 export { ProductCatalogSection } from './ProductCatalogSection';
 export { ProductSpecDrawer } from './ProductSpecDrawer';
 export { SegmentsSection } from './SegmentsSection';
